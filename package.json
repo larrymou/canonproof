@@ -1,0 +1,58 @@
+{
+  "name": "@canon/proof",
+  "version": "0.4.0",
+  "description": "CanonProof v0.4: policy-free LLM instruments, deterministic Gate and Appraisal decisions, and verifiable records",
+  "private": false,
+  "type": "module",
+  "license": "UNLICENSED",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./gate": {
+      "types": "./dist/src/gate/index.d.ts",
+      "default": "./dist/src/gate/index.js"
+    },
+    "./appraisal": {
+      "types": "./dist/src/appraisal/index.d.ts",
+      "default": "./dist/src/appraisal/index.js"
+    },
+    "./runner": {
+      "types": "./dist/src/runner/index.d.ts",
+      "default": "./dist/src/runner/index.js"
+    },
+    "./models": {
+      "types": "./dist/src/models/index.d.ts",
+      "default": "./dist/src/models/index.js"
+    },
+    "./records": {
+      "types": "./dist/src/records.d.ts",
+      "default": "./dist/src/records.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "fixtures",
+    "canonproof.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "test:conformance": "npm run build && node --test dist/test/conformance.test.js dist/test/normative-records.test.js",
+    "fixtures": "npm run build && node scripts/generate-fixtures.mjs",
+    "prepublishOnly": "npm test",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "typescript": "^7.1.2"
+  }
+}

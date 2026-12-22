@@ -1,0 +1,1661 @@
+{
+  "fixtureVersion": "1",
+  "description": "Pure Gate token resolutions recomputed by resolveToken(plan, tokenId, evidenceDigest, attempts).",
+  "schema": [
+    {
+      "id": "requested_amount",
+      "type": "number",
+      "source": "llm",
+      "question": "What total amount is requested in the budget?",
+      "evidence": [
+        "budget"
+      ],
+      "resolution": {
+        "id": "amount-agreement",
+        "version": "1",
+        "samplesPerJudge": 3,
+        "minValid": 3,
+        "agreement": [
+          {
+            "stat": "maxDelta",
+            "op": "lte",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "public_benefit",
+      "type": "boolean",
+      "source": "llm",
+      "question": "Does the summary state a public benefit?",
+      "evidence": [
+        "summary"
+      ],
+      "resolution": {
+        "id": "benefit-unanimity",
+        "version": "1",
+        "samplesPerJudge": 3,
+        "minValid": 3,
+        "agreement": [
+          "unanimous"
+        ]
+      }
+    }
+  ],
+  "instruments": {
+    "requested_amount": [
+      {
+        "id": "amount-reader",
+        "version": "1",
+        "kind": "model",
+        "model": "model-x",
+        "modelVersion": "model-x@2026-01-01",
+        "promptId": "canonproof.gate-token",
+        "promptDigest": "sha256:f07b4dc13d2e8c91870ec0eccee37b877874d29b2674d4b1278137bfaf6861b3",
+        "params": {
+          "temperature": 0,
+          "seed": 17
+        },
+        "outputSchema": {
+          "id": "canonproof.gate-token-output",
+          "version": "1",
+          "digest": "sha256:5235831edb95bfea942400bf0b0d92437476f6e7c21836bb25f0e85af706f413"
+        },
+        "parser": {
+          "id": "canonproof.structured-parser",
+          "version": "1",
+          "digest": "sha256:f3a34a91fa9de5f07b121bff38f9b33d1b6dd3144eb9d5ad8f39d51a3fecd2c9"
+        }
+      }
+    ],
+    "public_benefit": [
+      {
+        "id": "benefit-reader",
+        "version": "1",
+        "kind": "model",
+        "model": "model-x",
+        "modelVersion": "model-x@2026-01-01",
+        "promptId": "canonproof.gate-token",
+        "promptDigest": "sha256:f07b4dc13d2e8c91870ec0eccee37b877874d29b2674d4b1278137bfaf6861b3",
+        "params": {
+          "temperature": 0,
+          "seed": 17
+        },
+        "outputSchema": {
+          "id": "canonproof.gate-token-output",
+          "version": "1",
+          "digest": "sha256:cb79031241d31ed19833909491c278872e5ff0149ee43b55afc6fcb4fb1630b4"
+        },
+        "parser": {
+          "id": "canonproof.structured-parser",
+          "version": "1",
+          "digest": "sha256:f3a34a91fa9de5f07b121bff38f9b33d1b6dd3144eb9d5ad8f39d51a3fecd2c9"
+        }
+      }
+    ]
+  },
+  "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+  "cases": [
+    {
+      "name": "numeric-median-resolved",
+      "tokenId": "requested_amount",
+      "attempts": [
+        {
+          "targetKind": "gate_token",
+          "tokenId": "requested_amount",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "amount-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 3393717175,
+          "value": 9840,
+          "evidence": [
+            {
+              "partId": "budget",
+              "quote": "9840"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:3219af81987e49622f129396d8a75e05b5bc9b33d20c1f56015ebcb3333e3529",
+          "rawDigest": "sha256:96b64de024b6082157ba6deab37b693a9be2911f34aa7421d44fe2428b7ac317",
+          "rawOutput": {
+            "value": 9840,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9840"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "requested_amount",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "amount-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 1,
+          "seed": 2308659115,
+          "value": 9841,
+          "evidence": [
+            {
+              "partId": "budget",
+              "quote": "9841"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:3a1dded7c63085af319b7454a9de90b5626193215e3b14bf474b92af9c53e953",
+          "rawDigest": "sha256:9cdda85d36d4a96e843a8beff01abd187f3eb2b81b37624a5c9d35dfdd58b5c4",
+          "rawOutput": {
+            "value": 9841,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9841"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "requested_amount",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "amount-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 2,
+          "seed": 517778872,
+          "value": 9840,
+          "evidence": [
+            {
+              "partId": "budget",
+              "quote": "9840"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:b18ae1bff39302e819c5e98f782e3c7a1ecf6b2b34c4030f221729f580308b0d",
+          "rawDigest": "sha256:96b64de024b6082157ba6deab37b693a9be2911f34aa7421d44fe2428b7ac317",
+          "rawOutput": {
+            "value": 9840,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9840"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "tokenId": "requested_amount",
+        "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+        "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+        "planDigest": "sha256:2868e229822e87c5f21444f20c330cfa99f0b16b93dff6f0af8b07a42cdf832a",
+        "policyId": "amount-agreement",
+        "policyVersion": "1",
+        "attempts": [
+          {
+            "targetKind": "gate_token",
+            "tokenId": "requested_amount",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "amount-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": 9840,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9840"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:3219af81987e49622f129396d8a75e05b5bc9b33d20c1f56015ebcb3333e3529",
+            "rawDigest": "sha256:96b64de024b6082157ba6deab37b693a9be2911f34aa7421d44fe2428b7ac317",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "budget",
+                  "quote": "9840"
+                }
+              ],
+              "value": 9840
+            },
+            "seed": 3393717175,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "tokenId": "requested_amount",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "amount-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "value": 9841,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9841"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:3a1dded7c63085af319b7454a9de90b5626193215e3b14bf474b92af9c53e953",
+            "rawDigest": "sha256:9cdda85d36d4a96e843a8beff01abd187f3eb2b81b37624a5c9d35dfdd58b5c4",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "budget",
+                  "quote": "9841"
+                }
+              ],
+              "value": 9841
+            },
+            "seed": 2308659115,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "tokenId": "requested_amount",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "amount-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "value": 9840,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9840"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:b18ae1bff39302e819c5e98f782e3c7a1ecf6b2b34c4030f221729f580308b0d",
+            "rawDigest": "sha256:96b64de024b6082157ba6deab37b693a9be2911f34aa7421d44fe2428b7ac317",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "budget",
+                  "quote": "9840"
+                }
+              ],
+              "value": 9840
+            },
+            "seed": 517778872,
+            "actualModelVersion": "model-x@2026-01-01"
+          }
+        ],
+        "summary": {
+          "validReadings": 3,
+          "concreteReadings": 3,
+          "abstentions": 0,
+          "invalidAttempts": 0,
+          "distribution": [
+            {
+              "value": 9840,
+              "count": 2
+            },
+            {
+              "value": 9841,
+              "count": 1
+            }
+          ],
+          "byProfile": {
+            "amount-reader": {
+              "profileId": "amount-reader",
+              "profileVersion": "1",
+              "concreteReadings": 3,
+              "abstentions": 0,
+              "invalidAttempts": 0,
+              "distribution": [
+                {
+                  "value": 9840,
+                  "count": 2
+                },
+                {
+                  "value": 9841,
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "statistics": {
+            "min": 9840,
+            "max": 9841,
+            "range": 1,
+            "maxDelta": 1,
+            "mean": 9840.333333333334,
+            "median": 9840,
+            "stdev": 0.4714045207910317,
+            "agreement": 0.6666666666666666
+          }
+        },
+        "checks": [
+          {
+            "cond": "maxDelta|lte|1",
+            "stat": "maxDelta",
+            "op": "lte",
+            "expected": 1,
+            "observed": 1,
+            "result": true,
+            "group": "resolution"
+          }
+        ],
+        "status": "resolved",
+        "value": 9840
+      },
+      "expectedDigest": "sha256:2d1dca16b9afdbf6bd2242e15a3d5cb64faf4311385ef63db82316f78d28fda0"
+    },
+    {
+      "name": "numeric-disagreement-tolerance-exceeded",
+      "tokenId": "requested_amount",
+      "attempts": [
+        {
+          "targetKind": "gate_token",
+          "tokenId": "requested_amount",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "amount-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 3393717175,
+          "value": 9840,
+          "evidence": [
+            {
+              "partId": "budget",
+              "quote": "9840"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:3219af81987e49622f129396d8a75e05b5bc9b33d20c1f56015ebcb3333e3529",
+          "rawDigest": "sha256:96b64de024b6082157ba6deab37b693a9be2911f34aa7421d44fe2428b7ac317",
+          "rawOutput": {
+            "value": 9840,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9840"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "requested_amount",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "amount-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 1,
+          "seed": 2308659115,
+          "value": 9841,
+          "evidence": [
+            {
+              "partId": "budget",
+              "quote": "9841"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:3a1dded7c63085af319b7454a9de90b5626193215e3b14bf474b92af9c53e953",
+          "rawDigest": "sha256:9cdda85d36d4a96e843a8beff01abd187f3eb2b81b37624a5c9d35dfdd58b5c4",
+          "rawOutput": {
+            "value": 9841,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9841"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "requested_amount",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "amount-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 2,
+          "seed": 517778872,
+          "value": 9839,
+          "evidence": [
+            {
+              "partId": "budget",
+              "quote": "9839"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:b18ae1bff39302e819c5e98f782e3c7a1ecf6b2b34c4030f221729f580308b0d",
+          "rawDigest": "sha256:6e5b325df253d2048a172166ac0fa43797f820c55ef3f6079fe78b5a4aa6c6fe",
+          "rawOutput": {
+            "value": 9839,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9839"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "tokenId": "requested_amount",
+        "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+        "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+        "planDigest": "sha256:2868e229822e87c5f21444f20c330cfa99f0b16b93dff6f0af8b07a42cdf832a",
+        "policyId": "amount-agreement",
+        "policyVersion": "1",
+        "attempts": [
+          {
+            "targetKind": "gate_token",
+            "tokenId": "requested_amount",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "amount-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": 9840,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9840"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:3219af81987e49622f129396d8a75e05b5bc9b33d20c1f56015ebcb3333e3529",
+            "rawDigest": "sha256:96b64de024b6082157ba6deab37b693a9be2911f34aa7421d44fe2428b7ac317",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "budget",
+                  "quote": "9840"
+                }
+              ],
+              "value": 9840
+            },
+            "seed": 3393717175,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "tokenId": "requested_amount",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "amount-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "value": 9841,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9841"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:3a1dded7c63085af319b7454a9de90b5626193215e3b14bf474b92af9c53e953",
+            "rawDigest": "sha256:9cdda85d36d4a96e843a8beff01abd187f3eb2b81b37624a5c9d35dfdd58b5c4",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "budget",
+                  "quote": "9841"
+                }
+              ],
+              "value": 9841
+            },
+            "seed": 2308659115,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "tokenId": "requested_amount",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "amount-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "value": 9839,
+            "evidence": [
+              {
+                "partId": "budget",
+                "quote": "9839"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:b18ae1bff39302e819c5e98f782e3c7a1ecf6b2b34c4030f221729f580308b0d",
+            "rawDigest": "sha256:6e5b325df253d2048a172166ac0fa43797f820c55ef3f6079fe78b5a4aa6c6fe",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "budget",
+                  "quote": "9839"
+                }
+              ],
+              "value": 9839
+            },
+            "seed": 517778872,
+            "actualModelVersion": "model-x@2026-01-01"
+          }
+        ],
+        "summary": {
+          "validReadings": 3,
+          "concreteReadings": 3,
+          "abstentions": 0,
+          "invalidAttempts": 0,
+          "distribution": [
+            {
+              "value": 9839,
+              "count": 1
+            },
+            {
+              "value": 9840,
+              "count": 1
+            },
+            {
+              "value": 9841,
+              "count": 1
+            }
+          ],
+          "byProfile": {
+            "amount-reader": {
+              "profileId": "amount-reader",
+              "profileVersion": "1",
+              "concreteReadings": 3,
+              "abstentions": 0,
+              "invalidAttempts": 0,
+              "distribution": [
+                {
+                  "value": 9839,
+                  "count": 1
+                },
+                {
+                  "value": 9840,
+                  "count": 1
+                },
+                {
+                  "value": 9841,
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "statistics": {
+            "min": 9839,
+            "max": 9841,
+            "range": 2,
+            "maxDelta": 2,
+            "mean": 9840,
+            "median": 9840,
+            "stdev": 0.816496580927726,
+            "agreement": 0.3333333333333333
+          }
+        },
+        "checks": [
+          {
+            "cond": "maxDelta|lte|1",
+            "stat": "maxDelta",
+            "op": "lte",
+            "expected": 1,
+            "observed": 2,
+            "result": false,
+            "group": "resolution"
+          }
+        ],
+        "status": "unresolved",
+        "reason": "tolerance_exceeded"
+      },
+      "expectedDigest": "sha256:1232f3a88e17a6eb11c6b5d5e0145569d4f5c8d5f1ac3f1f0af5ff63d876f3c9"
+    },
+    {
+      "name": "boolean-unanimous-resolved",
+      "tokenId": "public_benefit",
+      "attempts": [
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 1910411434,
+          "value": true,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:f4df5f431b75194b556471725467444df32f6f8bf4cf9ce9ce6f983e68ef9e79",
+          "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+          "rawOutput": {
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 1,
+          "seed": 1962335677,
+          "value": true,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:c7ab923e357caf8f4b6fd6ef3b13aa03b5ffaff71be987509a33700c66bbca0e",
+          "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+          "rawOutput": {
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 2,
+          "seed": 2780180070,
+          "value": true,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:8da3b1f82f849091afee36ce04436f87f7bafefbe28f7489a43ced885699a41d",
+          "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+          "rawOutput": {
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "tokenId": "public_benefit",
+        "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+        "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+        "planDigest": "sha256:2868e229822e87c5f21444f20c330cfa99f0b16b93dff6f0af8b07a42cdf832a",
+        "policyId": "benefit-unanimity",
+        "policyVersion": "1",
+        "attempts": [
+          {
+            "targetKind": "gate_token",
+            "tokenId": "public_benefit",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:f4df5f431b75194b556471725467444df32f6f8bf4cf9ce9ce6f983e68ef9e79",
+            "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": true
+            },
+            "seed": 1910411434,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "tokenId": "public_benefit",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:c7ab923e357caf8f4b6fd6ef3b13aa03b5ffaff71be987509a33700c66bbca0e",
+            "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": true
+            },
+            "seed": 1962335677,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "tokenId": "public_benefit",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:8da3b1f82f849091afee36ce04436f87f7bafefbe28f7489a43ced885699a41d",
+            "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": true
+            },
+            "seed": 2780180070,
+            "actualModelVersion": "model-x@2026-01-01"
+          }
+        ],
+        "summary": {
+          "validReadings": 3,
+          "concreteReadings": 3,
+          "abstentions": 0,
+          "invalidAttempts": 0,
+          "distribution": [
+            {
+              "value": true,
+              "count": 3
+            }
+          ],
+          "byProfile": {
+            "benefit-reader": {
+              "profileId": "benefit-reader",
+              "profileVersion": "1",
+              "concreteReadings": 3,
+              "abstentions": 0,
+              "invalidAttempts": 0,
+              "distribution": [
+                {
+                  "value": true,
+                  "count": 3
+                }
+              ]
+            }
+          },
+          "statistics": {
+            "agreement": 1
+          }
+        },
+        "checks": [
+          {
+            "cond": "agreement|gte|1",
+            "stat": "agreement",
+            "op": "gte",
+            "expected": 1,
+            "observed": 1,
+            "result": true,
+            "group": "resolution"
+          }
+        ],
+        "status": "resolved",
+        "value": true
+      },
+      "expectedDigest": "sha256:3160941588a00142c8ebf6ff4675682784cd1bf388119f5f7329e7b7786fc06d"
+    },
+    {
+      "name": "boolean-disagreement-tolerance-exceeded",
+      "tokenId": "public_benefit",
+      "attempts": [
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 1910411434,
+          "value": true,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:f4df5f431b75194b556471725467444df32f6f8bf4cf9ce9ce6f983e68ef9e79",
+          "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+          "rawOutput": {
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 1,
+          "seed": 1962335677,
+          "value": true,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:c7ab923e357caf8f4b6fd6ef3b13aa03b5ffaff71be987509a33700c66bbca0e",
+          "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+          "rawOutput": {
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 2,
+          "seed": 2780180070,
+          "value": false,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:8da3b1f82f849091afee36ce04436f87f7bafefbe28f7489a43ced885699a41d",
+          "rawDigest": "sha256:9f150414f2d1128e181eede2f02c561aa8b7b7bc1287733269e672304b60a354",
+          "rawOutput": {
+            "value": false,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "tokenId": "public_benefit",
+        "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+        "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+        "planDigest": "sha256:2868e229822e87c5f21444f20c330cfa99f0b16b93dff6f0af8b07a42cdf832a",
+        "policyId": "benefit-unanimity",
+        "policyVersion": "1",
+        "attempts": [
+          {
+            "targetKind": "gate_token",
+            "tokenId": "public_benefit",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:f4df5f431b75194b556471725467444df32f6f8bf4cf9ce9ce6f983e68ef9e79",
+            "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": true
+            },
+            "seed": 1910411434,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "tokenId": "public_benefit",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:c7ab923e357caf8f4b6fd6ef3b13aa03b5ffaff71be987509a33700c66bbca0e",
+            "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": true
+            },
+            "seed": 1962335677,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "tokenId": "public_benefit",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "value": false,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:8da3b1f82f849091afee36ce04436f87f7bafefbe28f7489a43ced885699a41d",
+            "rawDigest": "sha256:9f150414f2d1128e181eede2f02c561aa8b7b7bc1287733269e672304b60a354",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": false
+            },
+            "seed": 2780180070,
+            "actualModelVersion": "model-x@2026-01-01"
+          }
+        ],
+        "summary": {
+          "validReadings": 3,
+          "concreteReadings": 3,
+          "abstentions": 0,
+          "invalidAttempts": 0,
+          "distribution": [
+            {
+              "value": false,
+              "count": 1
+            },
+            {
+              "value": true,
+              "count": 2
+            }
+          ],
+          "byProfile": {
+            "benefit-reader": {
+              "profileId": "benefit-reader",
+              "profileVersion": "1",
+              "concreteReadings": 3,
+              "abstentions": 0,
+              "invalidAttempts": 0,
+              "distribution": [
+                {
+                  "value": false,
+                  "count": 1
+                },
+                {
+                  "value": true,
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "statistics": {
+            "agreement": 0.6666666666666666
+          }
+        },
+        "checks": [
+          {
+            "cond": "agreement|gte|1",
+            "stat": "agreement",
+            "op": "gte",
+            "expected": 1,
+            "observed": 0.6666666666666666,
+            "result": false,
+            "group": "resolution"
+          }
+        ],
+        "status": "unresolved",
+        "reason": "tolerance_exceeded"
+      },
+      "expectedDigest": "sha256:3b2bfc77333c22970cc8b29f13981c5e263eb19f72966123106669d20469331e"
+    },
+    {
+      "name": "abstentions-insufficient-valid-readings",
+      "tokenId": "public_benefit",
+      "attempts": [
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 1910411434,
+          "value": true,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:f4df5f431b75194b556471725467444df32f6f8bf4cf9ce9ce6f983e68ef9e79",
+          "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+          "rawOutput": {
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 1,
+          "seed": 1962335677,
+          "value": null,
+          "evidence": [],
+          "valid": true,
+          "requestDigest": "sha256:c7ab923e357caf8f4b6fd6ef3b13aa03b5ffaff71be987509a33700c66bbca0e",
+          "rawDigest": "sha256:b87c941ea1ed7758866b5e023841614a3ace4d0ff543d2d3c8d4d30da8161156",
+          "rawOutput": {
+            "value": null,
+            "evidence": []
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 2,
+          "seed": 2780180070,
+          "value": null,
+          "evidence": [],
+          "valid": true,
+          "requestDigest": "sha256:8da3b1f82f849091afee36ce04436f87f7bafefbe28f7489a43ced885699a41d",
+          "rawDigest": "sha256:b87c941ea1ed7758866b5e023841614a3ace4d0ff543d2d3c8d4d30da8161156",
+          "rawOutput": {
+            "value": null,
+            "evidence": []
+          }
+        }
+      ],
+      "expected": {
+        "tokenId": "public_benefit",
+        "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+        "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+        "planDigest": "sha256:2868e229822e87c5f21444f20c330cfa99f0b16b93dff6f0af8b07a42cdf832a",
+        "policyId": "benefit-unanimity",
+        "policyVersion": "1",
+        "attempts": [
+          {
+            "targetKind": "gate_token",
+            "tokenId": "public_benefit",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:f4df5f431b75194b556471725467444df32f6f8bf4cf9ce9ce6f983e68ef9e79",
+            "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": true
+            },
+            "seed": 1910411434,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "tokenId": "public_benefit",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "value": null,
+            "evidence": [],
+            "valid": true,
+            "requestDigest": "sha256:c7ab923e357caf8f4b6fd6ef3b13aa03b5ffaff71be987509a33700c66bbca0e",
+            "rawDigest": "sha256:b87c941ea1ed7758866b5e023841614a3ace4d0ff543d2d3c8d4d30da8161156",
+            "rawOutput": {
+              "evidence": [],
+              "value": null
+            },
+            "seed": 1962335677,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "tokenId": "public_benefit",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "value": null,
+            "evidence": [],
+            "valid": true,
+            "requestDigest": "sha256:8da3b1f82f849091afee36ce04436f87f7bafefbe28f7489a43ced885699a41d",
+            "rawDigest": "sha256:b87c941ea1ed7758866b5e023841614a3ace4d0ff543d2d3c8d4d30da8161156",
+            "rawOutput": {
+              "evidence": [],
+              "value": null
+            },
+            "seed": 2780180070,
+            "actualModelVersion": "model-x@2026-01-01"
+          }
+        ],
+        "summary": {
+          "validReadings": 3,
+          "concreteReadings": 1,
+          "abstentions": 2,
+          "invalidAttempts": 0,
+          "distribution": [
+            {
+              "value": true,
+              "count": 1
+            }
+          ],
+          "byProfile": {
+            "benefit-reader": {
+              "profileId": "benefit-reader",
+              "profileVersion": "1",
+              "concreteReadings": 1,
+              "abstentions": 2,
+              "invalidAttempts": 0,
+              "distribution": [
+                {
+                  "value": true,
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "statistics": {
+            "agreement": 1
+          }
+        },
+        "checks": [],
+        "status": "unresolved",
+        "reason": "insufficient_valid_readings"
+      },
+      "expectedDigest": "sha256:1a026d71ebc9c99d4a91ffcd68a322e16159867b5d4d5df4de8c53d79f5ca636"
+    },
+    {
+      "name": "invalid-attempts-insufficient-valid-readings",
+      "tokenId": "public_benefit",
+      "attempts": [
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 1910411434,
+          "value": true,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:f4df5f431b75194b556471725467444df32f6f8bf4cf9ce9ce6f983e68ef9e79",
+          "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+          "rawOutput": {
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "targetId": "public_benefit",
+          "targetVersion": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "inputDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "sampleIndex": 1,
+          "seed": 1962335677,
+          "valid": false,
+          "failure": "refused",
+          "requestDigest": "sha256:5c2c466dff0e852f4a050925b227558951723a5beb32a2953c44d38be4d142b8"
+        },
+        {
+          "targetKind": "gate_token",
+          "targetId": "public_benefit",
+          "targetVersion": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "inputDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "sampleIndex": 2,
+          "seed": 2780180070,
+          "valid": false,
+          "failure": "timeout",
+          "requestDigest": "sha256:1bf0794486ad866cf8dcadd42519f60dfa880ca8c039712d32f9a2236edf3359"
+        }
+      ],
+      "expected": {
+        "tokenId": "public_benefit",
+        "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+        "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+        "planDigest": "sha256:2868e229822e87c5f21444f20c330cfa99f0b16b93dff6f0af8b07a42cdf832a",
+        "policyId": "benefit-unanimity",
+        "policyVersion": "1",
+        "attempts": [
+          {
+            "targetKind": "gate_token",
+            "tokenId": "public_benefit",
+            "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:f4df5f431b75194b556471725467444df32f6f8bf4cf9ce9ce6f983e68ef9e79",
+            "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": true
+            },
+            "seed": 1910411434,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "gate_token",
+            "targetId": "public_benefit",
+            "targetVersion": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "inputDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "valid": false,
+            "failure": "refused",
+            "requestDigest": "sha256:5c2c466dff0e852f4a050925b227558951723a5beb32a2953c44d38be4d142b8",
+            "seed": 1962335677
+          },
+          {
+            "targetKind": "gate_token",
+            "targetId": "public_benefit",
+            "targetVersion": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "inputDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "valid": false,
+            "failure": "timeout",
+            "requestDigest": "sha256:1bf0794486ad866cf8dcadd42519f60dfa880ca8c039712d32f9a2236edf3359",
+            "seed": 2780180070
+          }
+        ],
+        "summary": {
+          "validReadings": 1,
+          "concreteReadings": 1,
+          "abstentions": 0,
+          "invalidAttempts": 2,
+          "distribution": [
+            {
+              "value": true,
+              "count": 1
+            }
+          ],
+          "byProfile": {
+            "benefit-reader": {
+              "profileId": "benefit-reader",
+              "profileVersion": "1",
+              "concreteReadings": 1,
+              "abstentions": 0,
+              "invalidAttempts": 2,
+              "distribution": [
+                {
+                  "value": true,
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "statistics": {
+            "agreement": 1
+          }
+        },
+        "checks": [],
+        "status": "unresolved",
+        "reason": "insufficient_valid_readings"
+      },
+      "expectedDigest": "sha256:f376c91c9ae773478766bf580402bf7eeb7a9aa4e085c3c58ecc45e9ec045f12"
+    },
+    {
+      "name": "model-version-drift",
+      "tokenId": "public_benefit",
+      "attempts": [
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-02-01",
+          "sampleIndex": 0,
+          "seed": 1910411434,
+          "value": true,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:f4df5f431b75194b556471725467444df32f6f8bf4cf9ce9ce6f983e68ef9e79",
+          "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+          "rawOutput": {
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-02-01",
+          "sampleIndex": 1,
+          "seed": 1962335677,
+          "value": true,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:c7ab923e357caf8f4b6fd6ef3b13aa03b5ffaff71be987509a33700c66bbca0e",
+          "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+          "rawOutput": {
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "gate_token",
+          "tokenId": "public_benefit",
+          "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+          "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+          "judgeProfileId": "benefit-reader",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-02-01",
+          "sampleIndex": 2,
+          "seed": 2780180070,
+          "value": true,
+          "evidence": [
+            {
+              "partId": "summary",
+              "quote": "benefits the public"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:8da3b1f82f849091afee36ce04436f87f7bafefbe28f7489a43ced885699a41d",
+          "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+          "rawOutput": {
+            "value": true,
+            "evidence": [
+              {
+                "partId": "summary",
+                "quote": "benefits the public"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "tokenId": "public_benefit",
+        "schemaDigest": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+        "evidenceDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+        "planDigest": "sha256:2868e229822e87c5f21444f20c330cfa99f0b16b93dff6f0af8b07a42cdf832a",
+        "policyId": "benefit-unanimity",
+        "policyVersion": "1",
+        "attempts": [
+          {
+            "targetKind": "gate_token",
+            "targetId": "public_benefit",
+            "targetVersion": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "inputDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "actualModelVersion": "model-x@2026-02-01",
+            "sampleIndex": 0,
+            "valid": false,
+            "failure": "version_drift",
+            "requestDigest": "sha256:f4df5f431b75194b556471725467444df32f6f8bf4cf9ce9ce6f983e68ef9e79",
+            "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": true
+            },
+            "seed": 1910411434
+          },
+          {
+            "targetKind": "gate_token",
+            "targetId": "public_benefit",
+            "targetVersion": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "inputDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "actualModelVersion": "model-x@2026-02-01",
+            "sampleIndex": 1,
+            "valid": false,
+            "failure": "version_drift",
+            "requestDigest": "sha256:c7ab923e357caf8f4b6fd6ef3b13aa03b5ffaff71be987509a33700c66bbca0e",
+            "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": true
+            },
+            "seed": 1962335677
+          },
+          {
+            "targetKind": "gate_token",
+            "targetId": "public_benefit",
+            "targetVersion": "sha256:18dbc3e018806bf4ae33f387a918e96e5c39cd0cc7d6d9c8f2f00e7cc72ed3dd",
+            "inputDigest": "sha256:6d2adbfc596e645a272fdb0c16ff3178f559797698eacfab478ba543f62310c8",
+            "judgeProfileId": "benefit-reader",
+            "judgeProfileVersion": "1",
+            "actualModelVersion": "model-x@2026-02-01",
+            "sampleIndex": 2,
+            "valid": false,
+            "failure": "version_drift",
+            "requestDigest": "sha256:8da3b1f82f849091afee36ce04436f87f7bafefbe28f7489a43ced885699a41d",
+            "rawDigest": "sha256:e62cfc8b135490270fc550e522dbf0cb4d9caf41f9ee644ca8f87b4f732a818d",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "summary",
+                  "quote": "benefits the public"
+                }
+              ],
+              "value": true
+            },
+            "seed": 2780180070
+          }
+        ],
+        "summary": {
+          "validReadings": 0,
+          "concreteReadings": 0,
+          "abstentions": 0,
+          "invalidAttempts": 3,
+          "distribution": [],
+          "byProfile": {
+            "benefit-reader": {
+              "profileId": "benefit-reader",
+              "profileVersion": "1",
+              "concreteReadings": 0,
+              "abstentions": 0,
+              "invalidAttempts": 3,
+              "distribution": []
+            }
+          },
+          "statistics": {
+            "agreement": null
+          }
+        },
+        "checks": [],
+        "status": "unresolved",
+        "reason": "instrument_drift"
+      },
+      "expectedDigest": "sha256:3be0a2a8ab772240ddd9df263aa1fd1790b9f0e46ed5c68dc9e46f77363a4504"
+    }
+  ]
+}

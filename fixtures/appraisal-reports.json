@@ -1,0 +1,2264 @@
+{
+  "fixtureVersion": "1",
+  "description": "Pure Appraisal reports recomputed by appraise(plan, dossierDigest, attempts).",
+  "standard": {
+    "id": "S-1",
+    "version": "1",
+    "intent": "A published rationale explains why the action was taken in terms a member can follow.",
+    "rubric": {
+      "dimension": "clarity",
+      "scale": {
+        "type": "integer",
+        "min": 1,
+        "max": 5
+      },
+      "anchors": {
+        "1": "Opaque; no reason stated.",
+        "3": "Main reason stated; some terms unexplained.",
+        "5": "Reason, supporting evidence, and stated limits are all clear to a member."
+      },
+      "evidence": "required"
+    },
+    "context": [
+      "rationale_text"
+    ],
+    "tolerance": {
+      "id": "clarity-tolerance",
+      "version": "1",
+      "samplesPerJudge": 5,
+      "minValid": 4,
+      "stability": [
+        {
+          "stat": "range",
+          "op": "lte",
+          "value": 2
+        }
+      ],
+      "accept": [
+        {
+          "stat": "median",
+          "op": "gte",
+          "value": 4
+        }
+      ],
+      "reject": [
+        {
+          "stat": "median",
+          "op": "lte",
+          "value": 2
+        }
+      ]
+    }
+  },
+  "judges": [
+    {
+      "id": "clarity-judge",
+      "version": "1",
+      "kind": "model",
+      "model": "model-x",
+      "modelVersion": "model-x@2026-01-01",
+      "promptId": "canonproof.appraisal",
+      "promptDigest": "sha256:b66349721d736226bd8d18be4bd3c81ead918c159b781a9f5a9b6985c24a1a77",
+      "params": {
+        "temperature": 0,
+        "seed": 17
+      },
+      "outputSchema": {
+        "id": "canonproof.appraisal-output",
+        "version": "1",
+        "digest": "sha256:b73b6a75d8b9c61470487397bd2332691393ec13c22df15b630efc960ade0ce9"
+      },
+      "parser": {
+        "id": "canonproof.structured-parser",
+        "version": "1",
+        "digest": "sha256:076b037c31284086b8c17a2271b98e7c27c830165d063b271d1335853f8bc178"
+      }
+    }
+  ],
+  "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+  "cases": [
+    {
+      "name": "stable-accept-pass",
+      "attempts": [
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 1905614891,
+          "value": 4,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+          "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+          "rawOutput": {
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 1,
+          "seed": 407706362,
+          "value": 4,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+          "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+          "rawOutput": {
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 2,
+          "seed": 3839256745,
+          "value": 5,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+          "rawDigest": "sha256:9686b5e5b49e0c20082aecf5686fe1c324a5f56204a442bf6c97baa4a70a2948",
+          "rawOutput": {
+            "value": 5,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 3,
+          "seed": 1234145286,
+          "value": 4,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:e55c9149b6c5b098436117bebf2ec4b3c4cf4b2305065a1eb0e80b969261f45d",
+          "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+          "rawOutput": {
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 4,
+          "seed": 477079611,
+          "value": 5,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:0ff242be72de4430d04f020718552e56c69d03ba28f4741b87035d7bd28555e8",
+          "rawDigest": "sha256:9686b5e5b49e0c20082aecf5686fe1c324a5f56204a442bf6c97baa4a70a2948",
+          "rawOutput": {
+            "value": 5,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "standardId": "S-1",
+        "standardVersion": "1",
+        "standardDigest": "sha256:03d5f482408eaa8ba62ee5ee4f61fabd83a8107a7bfc31d8ba1a262d2b7ed54e",
+        "toleranceId": "clarity-tolerance",
+        "toleranceVersion": "1",
+        "planDigest": "sha256:964ede88982c326a770cb761d4424e008c77813275d2fd2b45877a87ebf6418b",
+        "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+        "panel": [
+          {
+            "profileId": "clarity-judge",
+            "profileVersion": "1"
+          }
+        ],
+        "attempts": [
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+            "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 4
+            },
+            "seed": 1905614891,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+            "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 4
+            },
+            "seed": 407706362,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "value": 5,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+            "rawDigest": "sha256:9686b5e5b49e0c20082aecf5686fe1c324a5f56204a442bf6c97baa4a70a2948",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 5
+            },
+            "seed": 3839256745,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 3,
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:e55c9149b6c5b098436117bebf2ec4b3c4cf4b2305065a1eb0e80b969261f45d",
+            "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 4
+            },
+            "seed": 1234145286,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 4,
+            "value": 5,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:0ff242be72de4430d04f020718552e56c69d03ba28f4741b87035d7bd28555e8",
+            "rawDigest": "sha256:9686b5e5b49e0c20082aecf5686fe1c324a5f56204a442bf6c97baa4a70a2948",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 5
+            },
+            "seed": 477079611,
+            "actualModelVersion": "model-x@2026-01-01"
+          }
+        ],
+        "summary": {
+          "validReadings": 5,
+          "invalidAttempts": 0,
+          "distribution": [
+            {
+              "value": 4,
+              "count": 3
+            },
+            {
+              "value": 5,
+              "count": 2
+            }
+          ],
+          "byProfile": {
+            "clarity-judge": {
+              "profileId": "clarity-judge",
+              "profileVersion": "1",
+              "validReadings": 5,
+              "invalidAttempts": 0,
+              "values": [
+                4,
+                4,
+                5,
+                4,
+                5
+              ]
+            }
+          },
+          "statistics": {
+            "min": 4,
+            "max": 5,
+            "range": 1,
+            "maxDelta": 1,
+            "mean": 4.4,
+            "median": 4,
+            "stdev": 0.4898979485566356,
+            "agreement": 0.6
+          }
+        },
+        "checks": [
+          {
+            "cond": "range|lte|2",
+            "stat": "range",
+            "op": "lte",
+            "expected": 2,
+            "observed": 1,
+            "result": true,
+            "group": "stability"
+          },
+          {
+            "cond": "median|gte|4",
+            "stat": "median",
+            "op": "gte",
+            "expected": 4,
+            "observed": 4,
+            "result": true,
+            "group": "accept"
+          },
+          {
+            "cond": "median|lte|2",
+            "stat": "median",
+            "op": "lte",
+            "expected": 2,
+            "observed": 4,
+            "result": false,
+            "group": "reject"
+          }
+        ],
+        "status": "pass",
+        "reportDigest": "sha256:604ca6c1e97c165371232fe88061adc5130d681528be4f8d8f641f1ae9c0e696"
+      },
+      "expectedDigest": "sha256:0e07893e4829f9efc866c73c2a11bc9c649a500b6eb57bd0619d6c24e0eca2a8"
+    },
+    {
+      "name": "stable-reject-fail",
+      "attempts": [
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 1905614891,
+          "value": 1,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+          "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+          "rawOutput": {
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 1,
+          "seed": 407706362,
+          "value": 2,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+          "rawDigest": "sha256:3baa1ac783623e9a4ecf5e7f35308d56d41c8a37d4511d971246d0430bc00cff",
+          "rawOutput": {
+            "value": 2,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 2,
+          "seed": 3839256745,
+          "value": 2,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+          "rawDigest": "sha256:3baa1ac783623e9a4ecf5e7f35308d56d41c8a37d4511d971246d0430bc00cff",
+          "rawOutput": {
+            "value": 2,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 3,
+          "seed": 1234145286,
+          "value": 2,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:e55c9149b6c5b098436117bebf2ec4b3c4cf4b2305065a1eb0e80b969261f45d",
+          "rawDigest": "sha256:3baa1ac783623e9a4ecf5e7f35308d56d41c8a37d4511d971246d0430bc00cff",
+          "rawOutput": {
+            "value": 2,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 4,
+          "seed": 477079611,
+          "value": 1,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:0ff242be72de4430d04f020718552e56c69d03ba28f4741b87035d7bd28555e8",
+          "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+          "rawOutput": {
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "standardId": "S-1",
+        "standardVersion": "1",
+        "standardDigest": "sha256:03d5f482408eaa8ba62ee5ee4f61fabd83a8107a7bfc31d8ba1a262d2b7ed54e",
+        "toleranceId": "clarity-tolerance",
+        "toleranceVersion": "1",
+        "planDigest": "sha256:964ede88982c326a770cb761d4424e008c77813275d2fd2b45877a87ebf6418b",
+        "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+        "panel": [
+          {
+            "profileId": "clarity-judge",
+            "profileVersion": "1"
+          }
+        ],
+        "attempts": [
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+            "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 1
+            },
+            "seed": 1905614891,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "value": 2,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+            "rawDigest": "sha256:3baa1ac783623e9a4ecf5e7f35308d56d41c8a37d4511d971246d0430bc00cff",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 2
+            },
+            "seed": 407706362,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "value": 2,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+            "rawDigest": "sha256:3baa1ac783623e9a4ecf5e7f35308d56d41c8a37d4511d971246d0430bc00cff",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 2
+            },
+            "seed": 3839256745,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 3,
+            "value": 2,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:e55c9149b6c5b098436117bebf2ec4b3c4cf4b2305065a1eb0e80b969261f45d",
+            "rawDigest": "sha256:3baa1ac783623e9a4ecf5e7f35308d56d41c8a37d4511d971246d0430bc00cff",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 2
+            },
+            "seed": 1234145286,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 4,
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:0ff242be72de4430d04f020718552e56c69d03ba28f4741b87035d7bd28555e8",
+            "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 1
+            },
+            "seed": 477079611,
+            "actualModelVersion": "model-x@2026-01-01"
+          }
+        ],
+        "summary": {
+          "validReadings": 5,
+          "invalidAttempts": 0,
+          "distribution": [
+            {
+              "value": 1,
+              "count": 2
+            },
+            {
+              "value": 2,
+              "count": 3
+            }
+          ],
+          "byProfile": {
+            "clarity-judge": {
+              "profileId": "clarity-judge",
+              "profileVersion": "1",
+              "validReadings": 5,
+              "invalidAttempts": 0,
+              "values": [
+                1,
+                2,
+                2,
+                2,
+                1
+              ]
+            }
+          },
+          "statistics": {
+            "min": 1,
+            "max": 2,
+            "range": 1,
+            "maxDelta": 1,
+            "mean": 1.6,
+            "median": 2,
+            "stdev": 0.4898979485566356,
+            "agreement": 0.6
+          }
+        },
+        "checks": [
+          {
+            "cond": "range|lte|2",
+            "stat": "range",
+            "op": "lte",
+            "expected": 2,
+            "observed": 1,
+            "result": true,
+            "group": "stability"
+          },
+          {
+            "cond": "median|gte|4",
+            "stat": "median",
+            "op": "gte",
+            "expected": 4,
+            "observed": 2,
+            "result": false,
+            "group": "accept"
+          },
+          {
+            "cond": "median|lte|2",
+            "stat": "median",
+            "op": "lte",
+            "expected": 2,
+            "observed": 2,
+            "result": true,
+            "group": "reject"
+          }
+        ],
+        "status": "fail",
+        "reportDigest": "sha256:9ada8306c52b166c3339b4f92c968ee412e6276df45087ec9eabe5e2b97627d6"
+      },
+      "expectedDigest": "sha256:207931f74085f4c065343b11ceceaddcec5582d086cf2ccc5b17dc2240f831d7"
+    },
+    {
+      "name": "high-variance-voids-accept",
+      "attempts": [
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 1905614891,
+          "value": 1,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+          "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+          "rawOutput": {
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 1,
+          "seed": 407706362,
+          "value": 1,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+          "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+          "rawOutput": {
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 2,
+          "seed": 3839256745,
+          "value": 5,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+          "rawDigest": "sha256:9686b5e5b49e0c20082aecf5686fe1c324a5f56204a442bf6c97baa4a70a2948",
+          "rawOutput": {
+            "value": 5,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 3,
+          "seed": 1234145286,
+          "value": 5,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:e55c9149b6c5b098436117bebf2ec4b3c4cf4b2305065a1eb0e80b969261f45d",
+          "rawDigest": "sha256:9686b5e5b49e0c20082aecf5686fe1c324a5f56204a442bf6c97baa4a70a2948",
+          "rawOutput": {
+            "value": 5,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 4,
+          "seed": 477079611,
+          "value": 5,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:0ff242be72de4430d04f020718552e56c69d03ba28f4741b87035d7bd28555e8",
+          "rawDigest": "sha256:9686b5e5b49e0c20082aecf5686fe1c324a5f56204a442bf6c97baa4a70a2948",
+          "rawOutput": {
+            "value": 5,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "standardId": "S-1",
+        "standardVersion": "1",
+        "standardDigest": "sha256:03d5f482408eaa8ba62ee5ee4f61fabd83a8107a7bfc31d8ba1a262d2b7ed54e",
+        "toleranceId": "clarity-tolerance",
+        "toleranceVersion": "1",
+        "planDigest": "sha256:964ede88982c326a770cb761d4424e008c77813275d2fd2b45877a87ebf6418b",
+        "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+        "panel": [
+          {
+            "profileId": "clarity-judge",
+            "profileVersion": "1"
+          }
+        ],
+        "attempts": [
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+            "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 1
+            },
+            "seed": 1905614891,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+            "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 1
+            },
+            "seed": 407706362,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "value": 5,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+            "rawDigest": "sha256:9686b5e5b49e0c20082aecf5686fe1c324a5f56204a442bf6c97baa4a70a2948",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 5
+            },
+            "seed": 3839256745,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 3,
+            "value": 5,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:e55c9149b6c5b098436117bebf2ec4b3c4cf4b2305065a1eb0e80b969261f45d",
+            "rawDigest": "sha256:9686b5e5b49e0c20082aecf5686fe1c324a5f56204a442bf6c97baa4a70a2948",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 5
+            },
+            "seed": 1234145286,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 4,
+            "value": 5,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:0ff242be72de4430d04f020718552e56c69d03ba28f4741b87035d7bd28555e8",
+            "rawDigest": "sha256:9686b5e5b49e0c20082aecf5686fe1c324a5f56204a442bf6c97baa4a70a2948",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 5
+            },
+            "seed": 477079611,
+            "actualModelVersion": "model-x@2026-01-01"
+          }
+        ],
+        "summary": {
+          "validReadings": 5,
+          "invalidAttempts": 0,
+          "distribution": [
+            {
+              "value": 1,
+              "count": 2
+            },
+            {
+              "value": 5,
+              "count": 3
+            }
+          ],
+          "byProfile": {
+            "clarity-judge": {
+              "profileId": "clarity-judge",
+              "profileVersion": "1",
+              "validReadings": 5,
+              "invalidAttempts": 0,
+              "values": [
+                1,
+                1,
+                5,
+                5,
+                5
+              ]
+            }
+          },
+          "statistics": {
+            "min": 1,
+            "max": 5,
+            "range": 4,
+            "maxDelta": 4,
+            "mean": 3.4,
+            "median": 5,
+            "stdev": 1.9595917942265426,
+            "agreement": 0.6
+          }
+        },
+        "checks": [
+          {
+            "cond": "range|lte|2",
+            "stat": "range",
+            "op": "lte",
+            "expected": 2,
+            "observed": 4,
+            "result": false,
+            "group": "stability"
+          },
+          {
+            "cond": "median|gte|4",
+            "stat": "median",
+            "op": "gte",
+            "expected": 4,
+            "observed": 5,
+            "result": true,
+            "group": "accept"
+          },
+          {
+            "cond": "median|lte|2",
+            "stat": "median",
+            "op": "lte",
+            "expected": 2,
+            "observed": 5,
+            "result": false,
+            "group": "reject"
+          }
+        ],
+        "status": "unknown",
+        "reason": "tolerance_exceeded",
+        "reportDigest": "sha256:954c5a427136a0724df77e0243bb96d201c7539fea32e4e7c3be4ff4052c5270"
+      },
+      "expectedDigest": "sha256:c7b859ae2d3d195e530cf8b9dc19ddffade263a69d913b5036e7879443dcd68d"
+    },
+    {
+      "name": "stable-indeterminate",
+      "attempts": [
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 1905614891,
+          "value": 3,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+          "rawDigest": "sha256:dcba639f536db84b75ea5fd851f2f8ede2546d1e9ee1465fde71b0fccab6315c",
+          "rawOutput": {
+            "value": 3,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 1,
+          "seed": 407706362,
+          "value": 3,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+          "rawDigest": "sha256:dcba639f536db84b75ea5fd851f2f8ede2546d1e9ee1465fde71b0fccab6315c",
+          "rawOutput": {
+            "value": 3,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 2,
+          "seed": 3839256745,
+          "value": 3,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+          "rawDigest": "sha256:dcba639f536db84b75ea5fd851f2f8ede2546d1e9ee1465fde71b0fccab6315c",
+          "rawOutput": {
+            "value": 3,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 3,
+          "seed": 1234145286,
+          "value": 3,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:e55c9149b6c5b098436117bebf2ec4b3c4cf4b2305065a1eb0e80b969261f45d",
+          "rawDigest": "sha256:dcba639f536db84b75ea5fd851f2f8ede2546d1e9ee1465fde71b0fccab6315c",
+          "rawOutput": {
+            "value": 3,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 4,
+          "seed": 477079611,
+          "value": 3,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:0ff242be72de4430d04f020718552e56c69d03ba28f4741b87035d7bd28555e8",
+          "rawDigest": "sha256:dcba639f536db84b75ea5fd851f2f8ede2546d1e9ee1465fde71b0fccab6315c",
+          "rawOutput": {
+            "value": 3,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "standardId": "S-1",
+        "standardVersion": "1",
+        "standardDigest": "sha256:03d5f482408eaa8ba62ee5ee4f61fabd83a8107a7bfc31d8ba1a262d2b7ed54e",
+        "toleranceId": "clarity-tolerance",
+        "toleranceVersion": "1",
+        "planDigest": "sha256:964ede88982c326a770cb761d4424e008c77813275d2fd2b45877a87ebf6418b",
+        "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+        "panel": [
+          {
+            "profileId": "clarity-judge",
+            "profileVersion": "1"
+          }
+        ],
+        "attempts": [
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": 3,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+            "rawDigest": "sha256:dcba639f536db84b75ea5fd851f2f8ede2546d1e9ee1465fde71b0fccab6315c",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 3
+            },
+            "seed": 1905614891,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "value": 3,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+            "rawDigest": "sha256:dcba639f536db84b75ea5fd851f2f8ede2546d1e9ee1465fde71b0fccab6315c",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 3
+            },
+            "seed": 407706362,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "value": 3,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+            "rawDigest": "sha256:dcba639f536db84b75ea5fd851f2f8ede2546d1e9ee1465fde71b0fccab6315c",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 3
+            },
+            "seed": 3839256745,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 3,
+            "value": 3,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:e55c9149b6c5b098436117bebf2ec4b3c4cf4b2305065a1eb0e80b969261f45d",
+            "rawDigest": "sha256:dcba639f536db84b75ea5fd851f2f8ede2546d1e9ee1465fde71b0fccab6315c",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 3
+            },
+            "seed": 1234145286,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 4,
+            "value": 3,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:0ff242be72de4430d04f020718552e56c69d03ba28f4741b87035d7bd28555e8",
+            "rawDigest": "sha256:dcba639f536db84b75ea5fd851f2f8ede2546d1e9ee1465fde71b0fccab6315c",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 3
+            },
+            "seed": 477079611,
+            "actualModelVersion": "model-x@2026-01-01"
+          }
+        ],
+        "summary": {
+          "validReadings": 5,
+          "invalidAttempts": 0,
+          "distribution": [
+            {
+              "value": 3,
+              "count": 5
+            }
+          ],
+          "byProfile": {
+            "clarity-judge": {
+              "profileId": "clarity-judge",
+              "profileVersion": "1",
+              "validReadings": 5,
+              "invalidAttempts": 0,
+              "values": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ]
+            }
+          },
+          "statistics": {
+            "min": 3,
+            "max": 3,
+            "range": 0,
+            "maxDelta": 0,
+            "mean": 3,
+            "median": 3,
+            "stdev": 0,
+            "agreement": 1
+          }
+        },
+        "checks": [
+          {
+            "cond": "range|lte|2",
+            "stat": "range",
+            "op": "lte",
+            "expected": 2,
+            "observed": 0,
+            "result": true,
+            "group": "stability"
+          },
+          {
+            "cond": "median|gte|4",
+            "stat": "median",
+            "op": "gte",
+            "expected": 4,
+            "observed": 3,
+            "result": false,
+            "group": "accept"
+          },
+          {
+            "cond": "median|lte|2",
+            "stat": "median",
+            "op": "lte",
+            "expected": 2,
+            "observed": 3,
+            "result": false,
+            "group": "reject"
+          }
+        ],
+        "status": "unknown",
+        "reason": "indeterminate",
+        "reportDigest": "sha256:05410e255f6b753a56df92485e31676f6ade55af56eebe0ebd43a0bf5b0eca65"
+      },
+      "expectedDigest": "sha256:97c09440745b7a99302ba8806767b4c9527a76b9f2800c99d40950c019025159"
+    },
+    {
+      "name": "insufficient-valid-readings-invalid-not-negative",
+      "attempts": [
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 0,
+          "seed": 1905614891,
+          "value": 1,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+          "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+          "rawOutput": {
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 1,
+          "seed": 407706362,
+          "value": 1,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+          "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+          "rawOutput": {
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-01-01",
+          "sampleIndex": 2,
+          "seed": 3839256745,
+          "value": 1,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+          "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+          "rawOutput": {
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "targetId": "S-1",
+          "targetVersion": "1",
+          "inputDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "sampleIndex": 3,
+          "seed": 1234145286,
+          "valid": false,
+          "failure": "refused",
+          "requestDigest": "sha256:7f6b771eb26a079cdba7e345accd3b6eea4a28f37248655a92e86a5b995635c6"
+        },
+        {
+          "targetKind": "appraisal",
+          "targetId": "S-1",
+          "targetVersion": "1",
+          "inputDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "sampleIndex": 4,
+          "seed": 477079611,
+          "valid": false,
+          "failure": "timeout",
+          "requestDigest": "sha256:fed9150627fa0bc81b856282aa98516a9820e2a3e27567e1df717dbb06f4c304"
+        }
+      ],
+      "expected": {
+        "standardId": "S-1",
+        "standardVersion": "1",
+        "standardDigest": "sha256:03d5f482408eaa8ba62ee5ee4f61fabd83a8107a7bfc31d8ba1a262d2b7ed54e",
+        "toleranceId": "clarity-tolerance",
+        "toleranceVersion": "1",
+        "planDigest": "sha256:964ede88982c326a770cb761d4424e008c77813275d2fd2b45877a87ebf6418b",
+        "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+        "panel": [
+          {
+            "profileId": "clarity-judge",
+            "profileVersion": "1"
+          }
+        ],
+        "attempts": [
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 0,
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+            "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 1
+            },
+            "seed": 1905614891,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 1,
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+            "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 1
+            },
+            "seed": 407706362,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "standardId": "S-1",
+            "standardVersion": "1",
+            "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 2,
+            "value": 1,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ],
+            "valid": true,
+            "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+            "rawDigest": "sha256:b87eea6e252b66090677a4e455497ea6038385b67477db7007a52e5d72aaf2ef",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 1
+            },
+            "seed": 3839256745,
+            "actualModelVersion": "model-x@2026-01-01"
+          },
+          {
+            "targetKind": "appraisal",
+            "targetId": "S-1",
+            "targetVersion": "1",
+            "inputDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 3,
+            "valid": false,
+            "failure": "refused",
+            "requestDigest": "sha256:7f6b771eb26a079cdba7e345accd3b6eea4a28f37248655a92e86a5b995635c6",
+            "seed": 1234145286
+          },
+          {
+            "targetKind": "appraisal",
+            "targetId": "S-1",
+            "targetVersion": "1",
+            "inputDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "sampleIndex": 4,
+            "valid": false,
+            "failure": "timeout",
+            "requestDigest": "sha256:fed9150627fa0bc81b856282aa98516a9820e2a3e27567e1df717dbb06f4c304",
+            "seed": 477079611
+          }
+        ],
+        "summary": {
+          "validReadings": 3,
+          "invalidAttempts": 2,
+          "distribution": [
+            {
+              "value": 1,
+              "count": 3
+            }
+          ],
+          "byProfile": {
+            "clarity-judge": {
+              "profileId": "clarity-judge",
+              "profileVersion": "1",
+              "validReadings": 3,
+              "invalidAttempts": 2,
+              "values": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "statistics": {
+            "min": 1,
+            "max": 1,
+            "range": 0,
+            "maxDelta": 0,
+            "mean": 1,
+            "median": 1,
+            "stdev": 0,
+            "agreement": 1
+          }
+        },
+        "checks": [],
+        "status": "unknown",
+        "reason": "insufficient_valid_readings",
+        "reportDigest": "sha256:5756d2d8fa1a9a58b45eb3d35df7b0469c9b67224d36f139a543ed2ee323c0a2"
+      },
+      "expectedDigest": "sha256:e85d028358700ff102fceab09d5cea4e4432d7227409bb2fb2110c7b6afd5d70"
+    },
+    {
+      "name": "model-version-drift-instrument-drift",
+      "attempts": [
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-02-01",
+          "sampleIndex": 0,
+          "seed": 1905614891,
+          "value": 4,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+          "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+          "rawOutput": {
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-02-01",
+          "sampleIndex": 1,
+          "seed": 407706362,
+          "value": 4,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+          "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+          "rawOutput": {
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-02-01",
+          "sampleIndex": 2,
+          "seed": 3839256745,
+          "value": 4,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+          "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+          "rawOutput": {
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-02-01",
+          "sampleIndex": 3,
+          "seed": 1234145286,
+          "value": 4,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:e55c9149b6c5b098436117bebf2ec4b3c4cf4b2305065a1eb0e80b969261f45d",
+          "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+          "rawOutput": {
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        },
+        {
+          "targetKind": "appraisal",
+          "standardId": "S-1",
+          "standardVersion": "1",
+          "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+          "judgeProfileId": "clarity-judge",
+          "judgeProfileVersion": "1",
+          "actualModelVersion": "model-x@2026-02-01",
+          "sampleIndex": 4,
+          "seed": 477079611,
+          "value": 4,
+          "evidence": [
+            {
+              "partId": "$subject",
+              "quote": "clear"
+            }
+          ],
+          "valid": true,
+          "requestDigest": "sha256:0ff242be72de4430d04f020718552e56c69d03ba28f4741b87035d7bd28555e8",
+          "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+          "rawOutput": {
+            "value": 4,
+            "evidence": [
+              {
+                "partId": "$subject",
+                "quote": "clear"
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "standardId": "S-1",
+        "standardVersion": "1",
+        "standardDigest": "sha256:03d5f482408eaa8ba62ee5ee4f61fabd83a8107a7bfc31d8ba1a262d2b7ed54e",
+        "toleranceId": "clarity-tolerance",
+        "toleranceVersion": "1",
+        "planDigest": "sha256:964ede88982c326a770cb761d4424e008c77813275d2fd2b45877a87ebf6418b",
+        "dossierDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+        "panel": [
+          {
+            "profileId": "clarity-judge",
+            "profileVersion": "1"
+          }
+        ],
+        "attempts": [
+          {
+            "targetKind": "appraisal",
+            "targetId": "S-1",
+            "targetVersion": "1",
+            "inputDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "actualModelVersion": "model-x@2026-02-01",
+            "sampleIndex": 0,
+            "valid": false,
+            "failure": "version_drift",
+            "requestDigest": "sha256:b67111a4a93dbae74ebeac5066a0db330c08e90d95ff663b97582e7cd2f44f82",
+            "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 4
+            },
+            "seed": 1905614891
+          },
+          {
+            "targetKind": "appraisal",
+            "targetId": "S-1",
+            "targetVersion": "1",
+            "inputDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "actualModelVersion": "model-x@2026-02-01",
+            "sampleIndex": 1,
+            "valid": false,
+            "failure": "version_drift",
+            "requestDigest": "sha256:c49ed3ca36d4ec666f03a37234f526e7964c75a7848dd06203b5c02b27c817c9",
+            "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 4
+            },
+            "seed": 407706362
+          },
+          {
+            "targetKind": "appraisal",
+            "targetId": "S-1",
+            "targetVersion": "1",
+            "inputDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "actualModelVersion": "model-x@2026-02-01",
+            "sampleIndex": 2,
+            "valid": false,
+            "failure": "version_drift",
+            "requestDigest": "sha256:994b235978fbf3da4511e798d15eab623fc06ac5e2a23111f33044e69fca79bb",
+            "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 4
+            },
+            "seed": 3839256745
+          },
+          {
+            "targetKind": "appraisal",
+            "targetId": "S-1",
+            "targetVersion": "1",
+            "inputDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "actualModelVersion": "model-x@2026-02-01",
+            "sampleIndex": 3,
+            "valid": false,
+            "failure": "version_drift",
+            "requestDigest": "sha256:e55c9149b6c5b098436117bebf2ec4b3c4cf4b2305065a1eb0e80b969261f45d",
+            "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 4
+            },
+            "seed": 1234145286
+          },
+          {
+            "targetKind": "appraisal",
+            "targetId": "S-1",
+            "targetVersion": "1",
+            "inputDigest": "sha256:5e53161b90333f2bda9df518e2880c110e17102dc2ee7705c9aa21fe112cc6de",
+            "judgeProfileId": "clarity-judge",
+            "judgeProfileVersion": "1",
+            "actualModelVersion": "model-x@2026-02-01",
+            "sampleIndex": 4,
+            "valid": false,
+            "failure": "version_drift",
+            "requestDigest": "sha256:0ff242be72de4430d04f020718552e56c69d03ba28f4741b87035d7bd28555e8",
+            "rawDigest": "sha256:3f1c686d66f57e19ddb7bb283a17951caf236c5cee678eeb7c47866839424072",
+            "rawOutput": {
+              "evidence": [
+                {
+                  "partId": "$subject",
+                  "quote": "clear"
+                }
+              ],
+              "value": 4
+            },
+            "seed": 477079611
+          }
+        ],
+        "summary": {
+          "validReadings": 0,
+          "invalidAttempts": 5,
+          "distribution": [],
+          "byProfile": {
+            "clarity-judge": {
+              "profileId": "clarity-judge",
+              "profileVersion": "1",
+              "validReadings": 0,
+              "invalidAttempts": 5,
+              "values": []
+            }
+          },
+          "statistics": {
+            "min": null,
+            "max": null,
+            "range": null,
+            "maxDelta": null,
+            "mean": null,
+            "median": null,
+            "stdev": null,
+            "agreement": null
+          }
+        },
+        "checks": [],
+        "status": "unknown",
+        "reason": "instrument_drift",
+        "reportDigest": "sha256:a818c1e1291165197949a21bd32d719452cd41e85fed108352a12292df0c05de"
+      },
+      "expectedDigest": "sha256:5764f196e4153fab91818936e47899753c1692d19e057179e72cf5f94d658143"
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "fixtureVersion": "1",
+  "description": "Pure Gate verdicts recomputed by verify(rule, case).",
+  "cases": [
+    {
+      "name": "complete-proof-pass",
+      "rule": {
+        "id": "G-1",
+        "version": "1",
+        "intent": "A record is ready when A is true, N is at most 100, and B is true rather than false.",
+        "requires": [
+          "a",
+          "n"
+        ],
+        "optional": [
+          "b"
+        ],
+        "all": [
+          {
+            "fact": "a",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "n",
+            "op": "lte",
+            "value": 100
+          }
+        ],
+        "any": [
+          [
+            {
+              "fact": "b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        ],
+        "none": [
+          {
+            "fact": "b",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "case": {
+        "id": "verdict-pass",
+        "facts": {
+          "a": {
+            "status": "observed",
+            "value": true
+          },
+          "n": {
+            "status": "observed",
+            "value": 50
+          },
+          "b": {
+            "status": "observed",
+            "value": true
+          }
+        }
+      },
+      "expected": {
+        "ruleId": "G-1",
+        "ruleVersion": "1",
+        "ruleDigest": "sha256:3f21a30aebb9031203bd6b6a2fd9b799bece6b1a173f43997cdcb097c36c4768",
+        "caseDigest": "sha256:8153c0f28a4d4d108056c0d828fbc951a48fff602d9e7ac181c63f9327da2fb6",
+        "status": "pass",
+        "missing": [],
+        "unresolved": [],
+        "checks": [
+          {
+            "cond": "a|eq|true",
+            "result": true,
+            "via": "a"
+          },
+          {
+            "cond": "n|lte|100",
+            "result": true,
+            "via": "n"
+          },
+          {
+            "cond": "b|eq|true",
+            "result": true,
+            "via": "b"
+          },
+          {
+            "cond": "b|eq|false",
+            "result": false,
+            "via": "b"
+          }
+        ]
+      },
+      "expectedDigest": "sha256:d9205acee74c8118dd7d566635ad369a54af89f449bae3d4b6c878eeb8e09459"
+    },
+    {
+      "name": "missing-required-phase1",
+      "rule": {
+        "id": "G-1",
+        "version": "1",
+        "intent": "A record is ready when A is true, N is at most 100, and B is true rather than false.",
+        "requires": [
+          "a",
+          "n"
+        ],
+        "optional": [
+          "b"
+        ],
+        "all": [
+          {
+            "fact": "a",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "n",
+            "op": "lte",
+            "value": 100
+          }
+        ],
+        "any": [
+          [
+            {
+              "fact": "b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        ],
+        "none": [
+          {
+            "fact": "b",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "case": {
+        "id": "verdict-missing",
+        "facts": {
+          "a": {
+            "status": "observed",
+            "value": true
+          },
+          "b": {
+            "status": "observed",
+            "value": true
+          }
+        }
+      },
+      "expected": {
+        "ruleId": "G-1",
+        "ruleVersion": "1",
+        "ruleDigest": "sha256:3f21a30aebb9031203bd6b6a2fd9b799bece6b1a173f43997cdcb097c36c4768",
+        "caseDigest": "sha256:9ea40857b9318c224326852266616f5151bd7afcdf3ba0886b15794076bb3d0a",
+        "status": "unknown",
+        "missing": [
+          "n"
+        ],
+        "unresolved": [],
+        "checks": []
+      },
+      "expectedDigest": "sha256:847c902c8f7cb7e524911ee93ec083b7ec2e4ba5763ddd94df8a9ad25b703fdb"
+    },
+    {
+      "name": "unresolved-required-phase1",
+      "rule": {
+        "id": "G-1",
+        "version": "1",
+        "intent": "A record is ready when A is true, N is at most 100, and B is true rather than false.",
+        "requires": [
+          "a",
+          "n"
+        ],
+        "optional": [
+          "b"
+        ],
+        "all": [
+          {
+            "fact": "a",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "n",
+            "op": "lte",
+            "value": 100
+          }
+        ],
+        "any": [
+          [
+            {
+              "fact": "b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        ],
+        "none": [
+          {
+            "fact": "b",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "case": {
+        "id": "verdict-unresolved-required",
+        "facts": {
+          "a": {
+            "status": "observed",
+            "value": false
+          },
+          "n": {
+            "status": "unresolved"
+          },
+          "b": {
+            "status": "observed",
+            "value": true
+          }
+        }
+      },
+      "expected": {
+        "ruleId": "G-1",
+        "ruleVersion": "1",
+        "ruleDigest": "sha256:3f21a30aebb9031203bd6b6a2fd9b799bece6b1a173f43997cdcb097c36c4768",
+        "caseDigest": "sha256:2e452f6b90a63136f3f5b2f7cc6ca99448a3db56bcc7dc400be8300cbc378ca1",
+        "status": "unknown",
+        "missing": [],
+        "unresolved": [
+          "n"
+        ],
+        "checks": []
+      },
+      "expectedDigest": "sha256:b74be24f44e849e73c1efa05cce76b6ffc3d5027ce4669efbf1dc06d79eb14a7"
+    },
+    {
+      "name": "optional-unresolved-blocks",
+      "rule": {
+        "id": "G-1",
+        "version": "1",
+        "intent": "A record is ready when A is true, N is at most 100, and B is true rather than false.",
+        "requires": [
+          "a",
+          "n"
+        ],
+        "optional": [
+          "b"
+        ],
+        "all": [
+          {
+            "fact": "a",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "n",
+            "op": "lte",
+            "value": 100
+          }
+        ],
+        "any": [
+          [
+            {
+              "fact": "b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        ],
+        "none": [
+          {
+            "fact": "b",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "case": {
+        "id": "verdict-unresolved-optional",
+        "facts": {
+          "a": {
+            "status": "observed",
+            "value": true
+          },
+          "n": {
+            "status": "observed",
+            "value": 50
+          },
+          "b": {
+            "status": "unresolved"
+          }
+        }
+      },
+      "expected": {
+        "ruleId": "G-1",
+        "ruleVersion": "1",
+        "ruleDigest": "sha256:3f21a30aebb9031203bd6b6a2fd9b799bece6b1a173f43997cdcb097c36c4768",
+        "caseDigest": "sha256:15e8e918d92636732b460181504d96cbd6a76aee3aee11420a193afbf3329e9b",
+        "status": "unknown",
+        "missing": [],
+        "unresolved": [
+          "b"
+        ],
+        "checks": [
+          {
+            "cond": "a|eq|true",
+            "result": true,
+            "via": "a"
+          },
+          {
+            "cond": "n|lte|100",
+            "result": true,
+            "via": "n"
+          },
+          {
+            "cond": "b|eq|true",
+            "result": "unknown",
+            "via": "b"
+          },
+          {
+            "cond": "b|eq|false",
+            "result": "unknown",
+            "via": "b"
+          }
+        ]
+      },
+      "expectedDigest": "sha256:1abd558bb3e552b1ba20564f9f157a8f07cbe08d53c12f779ae7c9281a7c558b"
+    },
+    {
+      "name": "optional-missing-is-closed-world-false",
+      "rule": {
+        "id": "G-1",
+        "version": "1",
+        "intent": "A record is ready when A is true, N is at most 100, and B is true rather than false.",
+        "requires": [
+          "a",
+          "n"
+        ],
+        "optional": [
+          "b"
+        ],
+        "all": [
+          {
+            "fact": "a",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "n",
+            "op": "lte",
+            "value": 100
+          }
+        ],
+        "any": [
+          [
+            {
+              "fact": "b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        ],
+        "none": [
+          {
+            "fact": "b",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "case": {
+        "id": "verdict-missing-optional",
+        "facts": {
+          "a": {
+            "status": "observed",
+            "value": true
+          },
+          "n": {
+            "status": "observed",
+            "value": 50
+          }
+        }
+      },
+      "expected": {
+        "ruleId": "G-1",
+        "ruleVersion": "1",
+        "ruleDigest": "sha256:3f21a30aebb9031203bd6b6a2fd9b799bece6b1a173f43997cdcb097c36c4768",
+        "caseDigest": "sha256:8a7e811e8c72be33e57d8529a2e99ffb14a5dea708385e50ac39223bce65105b",
+        "status": "fail",
+        "missing": [],
+        "unresolved": [],
+        "checks": [
+          {
+            "cond": "a|eq|true",
+            "result": true,
+            "via": "a"
+          },
+          {
+            "cond": "n|lte|100",
+            "result": true,
+            "via": "n"
+          },
+          {
+            "cond": "b|eq|true",
+            "result": false,
+            "via": "b"
+          },
+          {
+            "cond": "b|eq|false",
+            "result": false,
+            "via": "b"
+          }
+        ]
+      },
+      "expectedDigest": "sha256:ada9f031e8624ac8cec1450dfdf0c340ef647bfe872f1b6944f1d9da1f5960eb"
+    },
+    {
+      "name": "settled-failure-outranks-optional-unresolved",
+      "rule": {
+        "id": "G-1",
+        "version": "1",
+        "intent": "A record is ready when A is true, N is at most 100, and B is true rather than false.",
+        "requires": [
+          "a",
+          "n"
+        ],
+        "optional": [
+          "b"
+        ],
+        "all": [
+          {
+            "fact": "a",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "fact": "n",
+            "op": "lte",
+            "value": 100
+          }
+        ],
+        "any": [
+          [
+            {
+              "fact": "b",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        ],
+        "none": [
+          {
+            "fact": "b",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "case": {
+        "id": "verdict-fail-precedence",
+        "facts": {
+          "a": {
+            "status": "observed",
+            "value": true
+          },
+          "n": {
+            "status": "observed",
+            "value": 150
+          },
+          "b": {
+            "status": "unresolved"
+          }
+        }
+      },
+      "expected": {
+        "ruleId": "G-1",
+        "ruleVersion": "1",
+        "ruleDigest": "sha256:3f21a30aebb9031203bd6b6a2fd9b799bece6b1a173f43997cdcb097c36c4768",
+        "caseDigest": "sha256:2d8f9a3d569266b2e74229b717b701c32e40fc8c90f42fe518f9e7085c5998d9",
+        "status": "fail",
+        "missing": [],
+        "unresolved": [
+          "b"
+        ],
+        "checks": [
+          {
+            "cond": "a|eq|true",
+            "result": true,
+            "via": "a"
+          },
+          {
+            "cond": "n|lte|100",
+            "result": false,
+            "via": "n"
+          },
+          {
+            "cond": "b|eq|true",
+            "result": "unknown",
+            "via": "b"
+          },
+          {
+            "cond": "b|eq|false",
+            "result": "unknown",
+            "via": "b"
+          }
+        ]
+      },
+      "expectedDigest": "sha256:518143e3d26994eb1f5abb29c7c0f8d0117a69160e03c02890591e18cf314cca"
+    }
+  ]
+}
