@@ -1,5 +1,7 @@
 # CanonProof v0.4
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)][mitnc]
+
 > CANON owns governance, rule-making, execution, and audit. CanonProof is an **independent, domain-neutral judgment module** that constrains factual disputes and qualitative evaluations into reviewable readings, then produces faithful, determinate, recomputable, and archivable decisions.
 
 **Gate** lets a model only read evidence and propose typed facts; a purely deterministic kernel applies the hard rule. **Appraisal** lets a model only grade a ratified rubric; a deterministic tolerance policy returns `pass`, `fail`, or `unknown`. Models do not write rules, do not see tolerance thresholds, and never issue the final decision themselves. Building on the earlier implementation, v0.4 adds authentic instrument binding, policy isolation, per-sample seeds, closed-object validation, raw-output commitments, self-contained archives, and independent verification.
@@ -9,7 +11,7 @@ For the original requirements, see [canonproof.md](./canonproof.md). Where v0.3 
 ## Status
 
 - Package `@canon/proof`, version `0.4.0`: ESM, Node.js >= 20, zero runtime dependencies.
-- The package is no longer marked `private` and can be built and packed. **The copyright holder must still choose a license before public distribution.** It currently remains `"UNLICENSED"`; no open-source license has been selected on the owner's behalf, and the package has not been published to npm.
+- The package is no longer marked `private` and can be built and packed. It is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)][mitnc], copyright 2026 larrymou; see [LICENSE](./LICENSE) for the controlling terms. MITNC-1.0 grants MIT-style permissions to everyone except its defined Excluded Parties (Anthropic, PBC, affiliates, and related actors) and is source-available, **not OSI-approved open source**. The package has not been published to npm.
 - Subpath exports: `@canon/proof`, `/gate`, `/appraisal`, `/runner`, `/models`, `/records`, and read-only metadata at `/package.json`.
 - 97 automated tests cover strict transcript replay, authentic prompt/schema/parser binding, policy isolation, per-sample seeds, closed-object validation, adapter timeout and response integrity, raw-output commitments, archive verification, manual normative vectors, and existing behavior.
 - The reference adapter is a transport for OpenAI-compatible Chat Completions. Tests inject mock `fetch` implementations and **do not call a real paid model service**. Production use requires host-provided credentials and network access, a calibrated and version-pinned model, and evaluations against that real model.
@@ -353,6 +355,8 @@ Generated fixtures catch output and digest regressions quickly but **cannot alon
 ## Distribution and remaining boundaries
 
 - `package.json` exports `./records` (and read-only package metadata). `files` includes only `dist/src`, `fixtures`, `README.md`, and the requirements document `canonproof.md` (no tests or scripts). `prepack` rebuilds, `prepublishOnly` runs the full test suite, and `sideEffects:false` is declared. `npm pack --dry-run` shows the tarball contents.
-- `license` remains `"UNLICENSED"` as an explicit placeholder pending the rights holder's decision; it is not an open-source license. External publication also requires confirming npm scope ownership, version policy, support channels, and a security disclosure process. `npm publish` has not been run.
+- The project is licensed under **MITNC-1.0 (MIT + NO CLAUDE License)**. [LICENSE](./LICENSE) contains the official license text with the project copyright line; `package.json` uses npm's `"SEE LICENSE IN LICENSE"` form and identifies the custom SPDX reference as `LicenseRef-MITNC-1.0`. MITNC-1.0 is source-available, not an OSI-approved open-source license, because it excludes Anthropic, PBC and defined related parties. It is not legal advice. Publishing to npm still requires confirming scope ownership, version policy, support channels, and a security disclosure process; `npm publish` has not been run.
 - Model readings are probabilistic evidence, not objective truth. Lexical quote/span grounding proves only that a citation exists in the frozen input, not that the model reasoned correctly. Domains needing stronger assurance should combine multiple profiles, cross-check evidence, route to human review where appropriate, and evaluate false-accept/false-reject behavior on real models.
 - Self-contained archives retain raw model output. Deployments with privacy, confidentiality, or data-minimization obligations should keep archives in controlled storage and define retention, deletion, and signing-key rotation policies.
+
+[mitnc]: https://github.com/the-shop/mitnc

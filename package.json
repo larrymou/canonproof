@@ -4,7 +4,7 @@
   "description": "CanonProof v0.4: policy-free LLM instruments, deterministic Gate and Appraisal decisions, and verifiable records",
   "private": false,
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "sideEffects": false,
   "engines": {
     "node": ">=20"
@@ -39,6 +39,7 @@
   "files": [
     "dist/src",
     "fixtures",
+    "LICENSE",
     "canonproof.md",
     "README.md"
   ],
